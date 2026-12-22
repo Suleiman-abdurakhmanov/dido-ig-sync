@@ -1,0 +1,15 @@
+name: DIDO IG sync
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger IG sync
+        run: |
+          curl -sS -m 60 https://ig-probe.spru.run/sync
+          echo
