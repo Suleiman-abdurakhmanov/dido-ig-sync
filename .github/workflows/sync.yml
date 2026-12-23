@@ -8,8 +8,12 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 320
     steps:
-      - name: Trigger IG sync
+      - name: Keep IG sync alive (ping every 10 min)
         run: |
-          curl -sS -m 60 https://ig-probe.spru.run/sync
-          echo
+          for i in $(seq 1 30); do
+            curl -sS -m 60 https://ig-probe.spru.run/sync || true
+            echo " ping $i $(date -u +%FT%TZ)"
+            sleep 600
+          done
